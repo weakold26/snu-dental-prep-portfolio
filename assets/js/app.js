@@ -391,8 +391,7 @@
       var storyNote = el("p", null, "사진을 누르면 원본 크기로 크게 볼 수 있습니다. 빈칸을 누르면 그 자리에 사진을 넣습니다.");
       storyNote.style.cssText = "margin:16px 0 0;font-size:11.5px;line-height:1.6;color:#98a2b3;";
       left.appendChild(storyNote);
-    } else {
-      var slotGrid = el("div", "slot-grid");
+    } else {      var slotGrid = el("div", "slot-grid");
       (item.photos || []).forEach(function (slot, index) {
         slotGrid.appendChild(buildSlot(item, slot, index));
       });
@@ -469,6 +468,13 @@
 
     grid.appendChild(right);
     body.appendChild(grid);
+
+    var footNote = qs("#detail-foot-note");
+    if (footNote) {
+      footNote.textContent = story
+        ? "사진을 누르면 크게 볼 수 있습니다 · ←/→ 로 넘기기 · 사진은 저장소에 함께 보관됩니다"
+        : "(사진) 칸을 클릭하면 그 각도의 사진을 넣을 수 있습니다 · 이 브라우저에만 저장됩니다";
+    }
 
     showModal("detail");
   }
