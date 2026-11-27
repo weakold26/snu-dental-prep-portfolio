@@ -379,7 +379,7 @@
 
     body.innerHTML = "";
 
-    var grid = el("div", "detail-grid");
+    var grid = el("div", "detail-grid" + (hasCaptions(item) ? " is-story" : ""));
 
     /* 사진 — caption 이 있으면 1→N 순서의 스토리 뷰, 없으면 2×2 슬롯 */
     var left = el("div");
@@ -411,7 +411,7 @@
     caseBlock.appendChild(el("div", "meta-label", "Case"));
     var kv = el("div", "kv-grid");
     kv.appendChild(kvItem(item.tooth.charAt(0) === "#" ? "치식 (FDI)" : "분류", item.tooth, true));
-    kv.appendChild(kvItem("치아", item.toothName || "—"));
+    kv.appendChild(kvItem("치아 · 부위", item.toothName || "—"));
     kv.appendChild(kvItem("트랙", t.name));
     kv.appendChild(kvItem("과목", subjectById(item.subject).name));
     caseBlock.appendChild(kv);
@@ -904,6 +904,7 @@
     var alreadyOpen = node.getAttribute("data-open") === "true";
     node.setAttribute("data-open", "true");
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     if (alreadyOpen) return;
     var focusable = node.querySelector("button, [href], input, select, textarea");
     if (focusable) focusable.focus({ preventScroll: true });
@@ -916,6 +917,7 @@
     if (name === "lightbox") lightbox.caseId = null;
     var stillOpen = qsa('.modal[data-open="true"]').length > 0;
     document.body.style.overflow = stillOpen ? "hidden" : "";
+    document.documentElement.style.overflow = stillOpen ? "hidden" : "";
     if (stillOpen) return;
     if (name === "detail") state.openCaseId = null;
     if (state.lastFocus && state.lastFocus.focus) {
