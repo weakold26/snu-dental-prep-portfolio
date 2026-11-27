@@ -16,7 +16,7 @@
 
 <link rel="icon" type="image/png" href="assets/img/mobileicon.png">
 <link rel="apple-touch-icon" href="assets/img/mobileicon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=20261118-7">
+<link rel="stylesheet" href="assets/css/style.css?v=20261127-1">
 </head>
 <body id="top">
 
@@ -55,7 +55,7 @@
     <p class="eyebrow">Seoul National University · School of Dentistry</p>
     <h1>손끝의 기록,<br><span class="accent">프렙 포트폴리오.</span></h1>
     <p class="hero-lead">
-      마네킹에서 시작한 <strong>와동 형성과 크라운 프렙</strong>을 치식·사용 버·자가평가와 함께 남깁니다.
+      마네킹에서 시작한 <strong>와동 형성 · 크라운 프렙 · 국소의치 제작</strong>을 치식·사용 버·자가평가와 함께 남깁니다.
       본과 3학년 <strong>원내생진료</strong>로 이어질 때, 같은 구조에 실제 환자 케이스를 그대로 쌓아 올릴 수 있습니다.
     </p>
 
@@ -67,11 +67,11 @@
 
     <div class="hero-stats">
       <div class="stat">
-        <div class="stat-num" id="stat-cases">8<small>건</small></div>
+        <div class="stat-num" id="stat-cases">9<small>건</small></div>
         <div class="stat-label">등록된 케이스</div>
       </div>
       <div class="stat">
-        <div class="stat-num" id="stat-photos">0<small>/32</small></div>
+        <div class="stat-num" id="stat-photos">9<small>/41</small></div>
         <div class="stat-label">채워진 사진</div>
       </div>
       <div class="stat">
@@ -188,7 +188,7 @@
       <div class="guide-card">
         <span class="guide-num">2</span>
         <h3>저장소에 사진 올려 연결하기</h3>
-        <p>사진을 <code>assets/photos/</code> 에 올리고 <code>assets/js/data.js</code> 의 <code>src: null</code> 을 경로로 바꿉니다. 이 방법은 어느 기기에서나 똑같이 보이고, 기록이 저장소에 남습니다.</p>
+        <p>사진을 <code>assets/cases/</code> 에 올리고 <code>assets/js/data.js</code> 의 <code>src</code> 을 경로로 적습니다. <code>caption</code> 을 함께 적으면 사진 순서대로 멘트가 붙는 스토리 뷰로 보입니다. 이 방법은 어느 기기에서나 똑같이 보이고, 기록이 저장소에 남습니다.</p>
       </div>
       <div class="guide-card">
         <span class="guide-num">3</span>
@@ -201,7 +201,7 @@
     <div class="note">
       <svg class="note-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.4v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <div>
-        기본 8개 케이스는 <b>구조 예시</b>입니다. 실제 실습 기록으로 제목·수치·피드백을 바꿔 쓰세요.
+        첫 번째 케이스(하악 후방연장 국소의치)는 실제 실습 기록 9컷이고, 나머지 8개는 <b>구조 예시</b>입니다. 예시는 실제 기록으로 제목·수치·피드백을 바꿔 쓰세요.
         원내생진료 슬롯 2개는 본3 진료가 시작될 때 그대로 복제해 쓰도록 만들어 두었습니다.
         사진에는 환자 식별 정보(얼굴, 이름, 차트 번호)가 찍히지 않게 해 주세요.
       </div>
@@ -347,12 +347,29 @@
   </div>
 </div>
 
+<!-- ======================================================== LIGHTBOX -->
+<div class="modal" id="modal-lightbox" data-open="false" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="modal-backdrop" data-close="lightbox"></div>
+  <div class="lightbox-panel" role="document">
+    <button type="button" class="lb-close" data-close="lightbox" aria-label="닫기">✕</button>
+    <div class="lb-stage">
+      <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="이전 사진">‹</button>
+      <img class="lb-img" id="lb-img" alt="">
+      <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="다음 사진">›</button>
+    </div>
+    <div class="lb-bar">
+      <span class="lb-count" id="lb-count">1 / 9</span>
+      <p class="lb-caption" id="lb-caption"></p>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <input type="file" id="file-input" accept="image/*" hidden>
 <input type="file" id="import-input" accept="application/json,.json" hidden>
 
-<script src="assets/js/data.js?v=20261118-7"></script>
-<script src="assets/js/app.js?v=20261118-7"></script>
+<script src="assets/js/data.js?v=20261127-1"></script>
+<script src="assets/js/app.js?v=20261127-1"></script>
 </body>
 </html>

@@ -10,6 +10,10 @@
                           예) { label: "교합면 (Occlusal)", src: "assets/photos/46-occlusal.jpg" }
                           src 가 null 이면 검은색 (사진) 빈칸으로 표시됩니다.
    · photos[].label 은 상세 화면의 다각도 사진 이름입니다. 자유롭게 바꾸세요.
+   · photos[].caption 을 넣으면 그 케이스는 4칸 격자 대신 "사진 순서대로 + 사진별 멘트"
+     스토리 뷰로 표시됩니다(1→N 순서). caption 이 없는 사진은 멘트 없이 사진만 나옵니다.
+   · item.summary 를 넣으면 사진 스토리 마지막에 케이스 총평 블록으로 붙습니다.
+   · item.parts 는 보철물 구성 요소(I bar, 서베이드 서페이스 등) 목록입니다(instruments 는 기구·버).
    · checks[].state: "good" | "fair" | "warn"  → 자가평가 색상
    ========================================================================== */
 
@@ -19,7 +23,7 @@ window.SDP_TRACKS = [
     name: "전임상 실습",
     en: "Preclinical · 본2",
     short: "전임상",
-    desc: "마네킹·덴티폼 기반 프렙. 와동 형성과 크라운 삭제의 기본기를 수치로 남깁니다.",
+    desc: "마네킹·덴티폼 기반 프렙과 보철 제작. 와동 형성·크라운 삭제·국소의치의 기본기를 수치로 남깁니다.",
   },
   {
     id: "clinic",
@@ -39,6 +43,77 @@ window.SDP_SUBJECTS = [
 ];
 
 window.SDP_CASES = [
+  {
+    id: "c-rpd-mandibular",
+    track: "preclinical",
+    subject: "prosthodontics",
+    tooth: "RPD",
+    toothName: "하악 후방연장 국소의치 (Mandibular distal extension RPD)",
+    title: "하악 후방연장 국소의치(RPD) 제작",
+    titleEn: "Mandibular Distal Extension Removable Partial Denture",
+    course: "치과보철학실습 · 본2",
+    date: "2026-11-27",
+    materials: "Typodont 하악 · 금속 구조물 + 레진상",
+    parts: ["I bar", "설측바 (Lingual bar)", "환상형 클라스프", "보상암 (Reciprocal arm)", "레스트 (Rest)"],
+    instruments: [],
+    photos: [
+      {
+        label: "전체 모습",
+        caption: "하악 후방연장 국소의치를 제작했습니다.",
+        src: "assets/cases/rpd-01.jpg",
+      },
+      {
+        label: "I bar",
+        caption: "I bar의 첨단부만 지대치와 접촉하게 하여 최소한의 유지를 얻습니다.",
+        src: "assets/cases/rpd-02.jpg",
+      },
+      {
+        label: "설측바 (Lingual bar)",
+        caption: "설측바가 치은에 닿으면 아프므로 살짝 띄웠습니다(릴리프).",
+        src: "assets/cases/rpd-03.jpg",
+      },
+      {
+        label: "환상형 클라스프 유지암",
+        caption: "환상형 클라스프의 유지암도 첨단부 1/3만 언더컷에 위치하며, 나머지 부위는 치아에 강하게 접촉하지 않게 미세하게 띄웠습니다.",
+        src: "assets/cases/rpd-04.jpg",
+      },
+      {
+        label: "보상암 (Reciprocal arm)",
+        caption: "보상암은 최대풍융부 상방에 위치하며 치아와 매우 약하게 접촉하게 만들었으나, 욕심이 과하다 보니 미세하게 떨어졌습니다.",
+        src: "assets/cases/rpd-05.jpg",
+      },
+      {
+        label: "I bar 다른 각도",
+        caption: "I bar 모양이 마음에 들어 다른 각도에서 추가 촬영했습니다. 끝부분이 뭉툭해야 환자가 찔리지 않습니다.",
+        src: "assets/cases/rpd-06.jpg",
+      },
+      {
+        label: "레스트 (Rest)",
+        caption: "레스트 상부는 약간 오목하게 제작하여 원래 교합면의 모양을 재현하려 노력해야겠습니다. 교합간섭이 생기더군요.",
+        src: "assets/cases/rpd-07.jpg",
+      },
+      {
+        label: "Finish line (레진–금속 경계)",
+        caption: "레진과 금속의 경계인 finish line은 90도로 명확하게 형성했습니다.",
+        src: "assets/cases/rpd-08.jpg",
+      },
+      {
+        label: "I bar finish line",
+        caption: "I bar도 finish line이 존재하니 까먹으면 안 되지요.",
+        src: "assets/cases/rpd-09.jpg",
+      },
+    ],
+    checks: [
+      { k: "I bar 접촉", v: "첨단부만 접촉 · 최소 유지", state: "good" },
+      { k: "설측바 릴리프", v: "치은에서 띄움", state: "good" },
+      { k: "유지암 위치", v: "첨단 1/3만 언더컷", state: "good" },
+      { k: "보상암 접촉", v: "미세하게 떨어짐", state: "fair" },
+      { k: "레스트 교합면", v: "교합간섭 발생", state: "warn" },
+      { k: "Resin–metal finish line", v: "90° 명확", state: "good" },
+    ],
+    summary:
+      "보철은 공부할수록 재밌는 것 같습니다. 이해하면 외우지 않아도 됩니다. 실습을 하면 이해가 됩니다. 결론은 실습만 하면 다 됩니다.",
+  },
   {
     id: "c-46-gold-inlay",
     track: "preclinical",
