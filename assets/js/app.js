@@ -388,7 +388,7 @@
     if (story) {
       left.appendChild(buildStory(item));
       if (item.summary) left.appendChild(buildSummary(item.summary));
-      var storyNote = el("p", null, "사진을 누르면 원본 크기로 크게 볼 수 있습니다. 빈칸을 누르면 그 자리에 사진을 넣습니다.");
+      var storyNote = el("p", null, "사진을 누르면 크게 볼 수 있습니다. 사진을 바꾸려면 각 사진 아래 '사진 바꾸기'를 누르세요.");
       storyNote.style.cssText = "margin:16px 0 0;font-size:11.5px;line-height:1.6;color:#98a2b3;";
       left.appendChild(storyNote);
     } else {      var slotGrid = el("div", "slot-grid");
